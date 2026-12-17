@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campaign Buzz
 
-## Getting Started
+A phone-first app that helps county-level candidates in Kenya run their campaign
+from one place: spending against the legal limit, trips with fuel costs, and
+team coordination.
 
-First, run the development server:
+Pilot counties: Nairobi and Uasin Gishu. Highest seat for now: Governor.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Status
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Phase 1 (prototype) is in build, one feature at a time.
+Order: foundation, sign-in, onboarding, Home, Money, Trips, then Tasks, Team,
+Notifications and Settings.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js (TypeScript, App Router, Tailwind)
+- Convex (backend), added in the sign-in step
+- Vitest (tests)
+- GitHub Actions (CI/CD), Vercel (deploys)
 
-## Learn More
+## Getting started
 
-To learn more about Next.js, take a look at the following resources:
+    npm install
+    npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open http://localhost:3000.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+    src/app          Routes only (keep pages thin)
+    src/config       App constants and feature switches
+    src/features     One folder per feature (components, hooks, store, types)
+    src/components   Shared UI built from the design system
+    src/lib          Adapters for outside services
+    src/stores       Shared client state
+    src/hooks        Shared hooks
+    docs             Architecture, contributing and user guides
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## How we work
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- One feature at a time, one step at a time, one phase at a time.
+- Small commits, one per finished addition (see docs/ARCHITECTURE.md).
+- Features that are not ready stay off in src/config/features.ts.
+
+## Documentation
+
+- docs/ARCHITECTURE.md: how the code is organised and why
