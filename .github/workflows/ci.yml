@@ -10,6 +10,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
+
+      # pnpm version comes from "packageManager" in package.json.
+      # This must run before setup-node so the pnpm cache works.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
       - run: pnpm build
         env:
           # The build only needs a URL-shaped value. The real URL is set in
