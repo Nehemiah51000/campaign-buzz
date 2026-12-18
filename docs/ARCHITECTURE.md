@@ -3,14 +3,14 @@
 ## Principles
 
 1. Feature folders. Each feature owns its components, hooks, store and types.
-2. Thin pages. Files in src/app only wire routes to feature components.
+2. Thin pages. Files in app only wire routes to feature components.
 3. Components never call the backend directly. They use a feature hook; the
    hook calls the data layer. This is what lets us add offline support later
    without rewriting screens.
 4. Adapters for outside services (SMS, routing, place search, maps, local
-   storage, data). Each lives in src/lib behind a small interface, so a provider
+   storage, data). Each lives in lib behind a small interface, so a provider
    can be swapped by editing one file.
-5. Shared client state lives in small stores in src/stores.
+5. Shared client state lives in small stores in stores.
 
 ## Keeping database calls cheap
 
