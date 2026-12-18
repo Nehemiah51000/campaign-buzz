@@ -1,0 +1,2 @@
+# Keep line endings as LF in the repository, whatever the developer's OS.
+* text=auto eol=lf
