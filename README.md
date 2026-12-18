@@ -27,6 +27,15 @@ Notifications and Settings.
 
 Open http://localhost:3000.
 
+## Scripts
+
+    pnpm dev          Start the dev server
+    pnpm lint         Check code style
+    pnpm typecheck    Check types
+    pnpm test         Run the tests once
+    pnpm test:watch   Run the tests on every save
+    pnpm build        Production build
+
 ## Project structure
 
     app            Routes only (keep pages thin)
