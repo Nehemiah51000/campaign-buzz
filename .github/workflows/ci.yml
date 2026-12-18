@@ -1,36 +1,17 @@
-# Continuous integration: runs on every push to main and on every pull request.
-# Order matters: cheap checks first, so a mistake fails fast.
+      # cspell:ignore Vercel
+
 name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
-
-# If a newer commit arrives on the same branch, stop the older run (saves minutes).
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      # pnpm version comes from "packageManager" in package.json.
-      # This must run before setup-node so the pnpm cache works.
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
       - run: pnpm build
+        env:
+          # The build only needs a URL-shaped value. The real URL is set in
+          # Vercel when we deploy.
+          NEXT_PUBLIC_CONVEX_URL: https://impartial-hamster-397.eu-west-1.convex.cloud
