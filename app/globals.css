@@ -1,26 +1,98 @@
+/*
+ * Campaign Buzz design tokens (source: Figma "Foundations" and "Motion" boards).
+ * This file is the single source of truth for the look of the app.
+ * Never write raw hex or pixel values in components; use these tokens.
+ *
+ * Tailwind v4 turns every variable below into utilities, for example:
+ *   --color-primary  -> bg-primary, text-primary, border-primary
+ *   --text-title     -> text-title
+ *   --radius-card    -> rounded-card
+ *   --shadow-raised  -> shadow-raised
+ *   --spacing-touch  -> min-h-touch, min-w-touch
+ *
+ * Spacing: Tailwind's default step is 4 px, so p-2, p-4, p-6, p-8, p-10, p-12
+ * and p-16 give the design grid of 8 / 16 / 24 / 32 / 40 / 48 / 64.
+ */
 @import "tailwindcss";
 
+@theme {
+  /* Colour. Proposed palette, not official national colours. */
+  --color-ivory: #f5f0e6; /* page background */
+  --color-card: #fbf8f2; /* cards and sheets */
+  --color-line: #e2dccf; /* borders and dividers (Figma name: Border) */
+  --color-ink: #0a1422; /* main text, dark surfaces */
+  --color-muted: #5b6472; /* secondary text */
+  --color-primary: #6f001b; /* main actions */
+  --color-green: #0f3d34;
+  --color-gold: #b8860b; /* accent only: icons, thin dividers, Leader badge */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #d92d20;
+  --color-info: #0284c7;
+
+  /* Type. Font comes from next/font in app/layout.tsx. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --text-title: 1.5rem; /* 24/32 semibold */
+  --text-title--line-height: 2rem;
+  --text-heading: 1.125rem; /* 18/24 semibold */
+  --text-heading--line-height: 1.5rem;
+  --text-body: 1rem; /* 16/24 regular */
+  --text-body--line-height: 1.5rem;
+  --text-caption: 0.8125rem; /* 13/20 regular */
+  --text-caption--line-height: 1.25rem;
+  --text-amount: 2rem; /* large money figures; size assumed, confirm with Louis */
+  --text-amount--line-height: 2.5rem;
+
+  /* Shape */
+  --radius-card: 0.75rem; /* 12 */
+  --radius-button: 0.625rem; /* 10 */
+  --radius-sheet: 1.25rem; /* 20, top corners of bottom sheets */
+
+  /* Depth */
+  --shadow-raised: 0 2px 8px rgb(10 20 34 / 0.08);
+  --shadow-overlay: 0 8px 24px rgb(10 20 34 / 0.16);
+
+  /* Touch targets: 48 px minimum */
+  --spacing-touch: 3rem;
+
+  /* Motion (Motion board). Arrivals ease out; reversible changes ease in-out. */
+  --duration-press: 120ms; /* button press */
+  --duration-fast: 150ms; /* status fades, skeleton reveal */
+  --duration-base: 180ms; /* page changes, money bar, toasts */
+  --duration-sheet: 225ms; /* bottom sheet */
+  --ease-arrive: cubic-bezier(0, 0, 0.2, 1);
+  --ease-reversible: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light; /* light only for now; dark mode is a later item */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* Visible keyboard focus everywhere (colour is our choice, not in Figma). */
+:focus-visible {
+  outline: 3px solid var(--color-info);
+  outline-offset: 2px;
+}
+
+/*
+ * Reduced motion: skip movement and fades. Status text and focus behaviour
+ * stay, because they are not animations.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
