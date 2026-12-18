@@ -2,14 +2,9 @@
  * Turns anything that was thrown into something the UI can show.
  * Used everywhere an error is caught, so every screen speaks the same way.
  */
-import { ConvexError } from "convex/values";
-import {
-  AppError,
-  isErrorCode,
-  type ErrorCode,
-  type Severity,
-} from "./app-error";
-import { ERROR_MESSAGES } from "./messages";
+import { ConvexError, type Value } from 'convex/values';
+import { AppError, isErrorCode, type ErrorCode, type Severity } from './app-error';
+import { ERROR_MESSAGES } from './messages';
 
 export interface UserError {
   code: ErrorCode;
@@ -25,36 +20,29 @@ export interface UserError {
 }
 
 const RETRYABLE: ReadonlySet<ErrorCode> = new Set<ErrorCode>([
-  "network_offline",
-  "network_timeout",
-  "rate_limited",
-  "sms_send_failed",
-  "unexpected",
+  'network_offline',
+  'network_timeout',
+  'rate_limited',
+  'sms_send_failed',
+  'unexpected',
 ]);
 
 /** Reads a code from the data attached to a Convex error, if it has one. */
-function codeFromConvexError(
-  error: ConvexError<unknown>,
-): ErrorCode | undefined {
+function codeFromConvexError(error: ConvexError<Value>): ErrorCode | undefined {
   const data = error.data;
-  if (
-    typeof data === "object" &&
-    data !== null &&
-    "code" in data &&
-    isErrorCode(data.code)
-  ) {
+  if (typeof data === 'object' && data !== null && 'code' in data && isErrorCode(data.code)) {
     return data.code;
   }
   return undefined;
 }
 
 function looksLikeNetworkFailure(error: unknown): boolean {
-  if (typeof navigator !== "undefined" && !navigator.onLine) return true;
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return true;
   return error instanceof TypeError && /fetch|network/i.test(error.message);
 }
 
 export function toUserError(error: unknown, traceId?: string): UserError {
-  let code: ErrorCode = "unexpected";
+  let code: ErrorCode = 'unexpected';
   let field: string | undefined;
   let id = traceId;
 
@@ -63,9 +51,9 @@ export function toUserError(error: unknown, traceId?: string): UserError {
     field = error.field;
     id = error.traceId ?? traceId;
   } else if (error instanceof ConvexError) {
-    code = codeFromConvexError(error) ?? "unexpected";
+    code = codeFromConvexError(error) ?? 'unexpected';
   } else if (looksLikeNetworkFailure(error)) {
-    code = "network_offline";
+    code = 'network_offline';
   }
 
   const message = ERROR_MESSAGES[code];

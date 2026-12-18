@@ -18,8 +18,5 @@ function required(name: string, value: string | undefined): string {
 }
 
 export const env = {
-  convexUrl: required(
-    "NEXT_PUBLIC_CONVEX_URL",
-    process.env.NEXT_PUBLIC_CONVEX_URL,
-  ),
+  convexUrl: required('NEXT_PUBLIC_CONVEX_URL', process.env.NEXT_PUBLIC_CONVEX_URL),
 } as const;

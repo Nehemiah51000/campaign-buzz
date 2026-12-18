@@ -13,7 +13,7 @@
  * Spacing: Tailwind's default step is 4 px, so p-2, p-4, p-6, p-8, p-10, p-12
  * and p-16 give the design grid of 8 / 16 / 24 / 32 / 40 / 48 / 64.
  */
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* Colour. Proposed palette, not official national colours. */

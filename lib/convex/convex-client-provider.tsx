@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 /**
  * Connects the whole app to Convex.
@@ -9,9 +9,9 @@
  * is one of the few files that changes. In the sign-in step it will be
  * swapped for the version that also handles login.
  */
-import { ConvexProvider, ConvexReactClient } from "convex/react";
-import type { ReactNode } from "react";
-import { env } from "@/lib/env";
+import { ConvexProvider, ConvexReactClient } from 'convex/react';
+import type { ReactNode } from 'react';
+import { env } from '@/lib/env';
 
 const convex = new ConvexReactClient(env.convexUrl);
 

@@ -4,7 +4,7 @@
  * next. Plain words, no blame, no codes. English now; a Swahili catalogue can
  * mirror this file later.
  */
-import type { ErrorCode, Severity } from "./app-error";
+import type { ErrorCode, Severity } from './app-error';
 
 export interface ErrorMessage {
   /** What happened. */
@@ -17,63 +17,62 @@ export interface ErrorMessage {
 export const ERROR_MESSAGES: Record<ErrorCode, ErrorMessage> = {
   network_offline: {
     title: "You're offline.",
-    action: "Check your connection, then try again.",
-    severity: "warning",
+    action: 'Check your connection, then try again.',
+    severity: 'warning',
   },
   network_timeout: {
-    title: "That took too long.",
-    action: "Check your connection and try again.",
-    severity: "warning",
+    title: 'That took too long.',
+    action: 'Check your connection and try again.',
+    severity: 'warning',
   },
   not_signed_in: {
-    title: "Please sign in to continue.",
-    action: "Enter your phone number and we will text you a code.",
-    severity: "info",
+    title: 'Please sign in to continue.',
+    action: 'Enter your phone number and we will text you a code.',
+    severity: 'info',
   },
   session_expired: {
-    title: "You were signed out.",
-    action: "Sign in again to pick up where you left off.",
-    severity: "info",
+    title: 'You were signed out.',
+    action: 'Sign in again to pick up where you left off.',
+    severity: 'info',
   },
   no_access: {
     title: "You don't have access to this.",
-    action: "Ask the campaign leader if you need it.",
-    severity: "error",
+    action: 'Ask the campaign leader if you need it.',
+    severity: 'error',
   },
   not_found: {
     title: "We couldn't find that.",
-    action: "It may have been removed. Go back and try again.",
-    severity: "error",
+    action: 'It may have been removed. Go back and try again.',
+    severity: 'error',
   },
   validation_failed: {
-    title: "Some details need fixing.",
-    action: "Check the highlighted fields.",
-    severity: "error",
+    title: 'Some details need fixing.',
+    action: 'Check the highlighted fields.',
+    severity: 'error',
   },
   rate_limited: {
-    title: "Too many tries.",
-    action: "Wait a minute, then try again.",
-    severity: "warning",
+    title: 'Too many tries.',
+    action: 'Wait a minute, then try again.',
+    severity: 'warning',
   },
   sms_code_invalid: {
     title: "That code isn't right.",
-    action: "Check the six digits in your text message and try again.",
-    severity: "error",
+    action: 'Check the six digits in your text message and try again.',
+    severity: 'error',
   },
   sms_code_expired: {
-    title: "That code has expired.",
-    action: "Ask for a new code.",
-    severity: "warning",
+    title: 'That code has expired.',
+    action: 'Ask for a new code.',
+    severity: 'warning',
   },
   sms_send_failed: {
     title: "We couldn't send the text message.",
-    action: "Check your number and try again in a moment.",
-    severity: "error",
+    action: 'Check your number and try again in a moment.',
+    severity: 'error',
   },
   unexpected: {
-    title: "Something went wrong on our side.",
-    action:
-      "Your work is safe. Try again, and share the reference below if it keeps happening.",
-    severity: "error",
+    title: 'Something went wrong on our side.',
+    action: 'Your work is safe. Try again, and share the reference below if it keeps happening.',
+    severity: 'error',
   },
 };

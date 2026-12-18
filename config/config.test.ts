@@ -22,13 +22,7 @@ describe('app config', () => {
 
 describe('feature switches', () => {
   it('keeps the modules hidden in Phase 1 switched off', () => {
-    const hidden = [
-      'approvals',
-      'stock',
-      'chat',
-      'volunteers',
-      'aiPlanner',
-    ] as const;
+    const hidden = ['approvals', 'stock', 'chat', 'volunteers', 'aiPlanner'] as const;
     for (const key of hidden) {
       expect(isEnabled(key)).toBe(false);
     }

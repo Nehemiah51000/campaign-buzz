@@ -25,11 +25,9 @@ export const viewport: Viewport = {
   themeColor: '#f5f0e6',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang='en' className={inter.variable}>
+    <html lang="en" className={inter.variable}>
       <body>
         <ConvexClientProvider>{children}</ConvexClientProvider>
       </body>

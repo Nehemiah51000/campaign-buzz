@@ -7,23 +7,23 @@
  */
 
 export const ERROR_CODES = [
-  "network_offline",
-  "network_timeout",
-  "not_signed_in",
-  "session_expired",
-  "no_access",
-  "not_found",
-  "validation_failed",
-  "rate_limited",
-  "sms_code_invalid",
-  "sms_code_expired",
-  "sms_send_failed",
-  "unexpected",
+  'network_offline',
+  'network_timeout',
+  'not_signed_in',
+  'session_expired',
+  'no_access',
+  'not_found',
+  'validation_failed',
+  'rate_limited',
+  'sms_code_invalid',
+  'sms_code_expired',
+  'sms_send_failed',
+  'unexpected',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
-export type Severity = "info" | "warning" | "error";
+export type Severity = 'info' | 'warning' | 'error';
 
 export interface AppErrorOptions {
   /** Short ID that links this error to the backend log lines. */
@@ -44,7 +44,7 @@ export class AppError extends Error {
 
   constructor(code: ErrorCode, options: AppErrorOptions = {}) {
     super(code, { cause: options.cause });
-    this.name = "AppError";
+    this.name = 'AppError';
     this.code = code;
     this.traceId = options.traceId;
     this.field = options.field;
@@ -54,8 +54,5 @@ export class AppError extends Error {
 
 /** True when the value is one of the codes above. */
 export function isErrorCode(value: unknown): value is ErrorCode {
-  return (
-    typeof value === "string" &&
-    (ERROR_CODES as readonly string[]).includes(value)
-  );
+  return typeof value === 'string' && (ERROR_CODES as readonly string[]).includes(value);
 }

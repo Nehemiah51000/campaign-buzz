@@ -9,8 +9,8 @@ export default function ConvexCheckPage() {
   if (process.env.NODE_ENV === 'production') notFound();
 
   return (
-    <main className='mx-auto max-w-[390px] space-y-2 p-4'>
-      <h1 className='text-title font-semibold'>Convex connection</h1>
+    <main className="mx-auto max-w-[390px] space-y-2 p-4">
+      <h1 className="text-title font-semibold">Convex connection</h1>
       <ConvexStatus />
     </main>
   );
