@@ -133,3 +133,65 @@ A feature is done when:
 - It is inside the bundle budget.
 - Files are commented and docs are updated.
 - Its switch in config/features.ts is on, and the commit is pushed.
+- Failure paths are handled: every call that can fail shows a useful message
+  and keeps the user's input.
+- Errors carry a trace ID and are logged without personal data.
+
+## 12. Errors and messages
+
+- Handle every failure. No empty catch blocks, no unhandled promises, and no
+  console.log in committed code (use the logger).
+- Two kinds of failure. Expected ones (the user or the network can fix them:
+  wrong code, no connection, limit reached) get a specific code and a helpful
+  message. Unexpected ones (bugs) get a calm generic message plus a short
+  reference.
+- Every error has a code, a plain-English message, a severity, a flag for
+  whether trying again can work, and a trace ID.
+- Write messages in this order: what happened, then what to do next. No
+  blame, no jargon, no raw codes in the main text.
+- Keep what the user typed. Offer one clear next action (Retry, Fix this field,
+  Try again later). Never say "contact support" without a reference.
+- Show errors where they belong: inline under the field for input problems; a
+  toast with Retry or Undo for brief problems; a banner for lasting states
+  (offline, limit reached); a full-screen error only when nothing can continue.
+- Errors that need action stay on screen until fixed or dismissed. Announce
+  errors to screen readers (role="alert") and gentle information as
+  role="status".
+- Warn before failing. Warn as the limit nears, with the next step, not only
+  after it is exceeded.
+- All user-facing messages live in one catalogue keyed by error code (English
+  now). A test fails if a code has no message.
+
+## 13. Tracing
+
+- Every user action that writes data gets a trace ID, created on the phone and
+  sent with the call. The same ID appears in every log line for that action.
+- Backend: expected errors are thrown as ConvexError with a code. Anything else
+  is logged with the trace ID and shown to the user as the generic message
+  plus the short reference.
+- Logs are structured (one JSON object with level, event, traceId and
+  non-sensitive fields). Never log secrets or personal data: phone numbers,
+  message text, receipts.
+- Unexpected frontend errors go through an ErrorReporter adapter (console in
+  development, a real service later, loaded lazily so it stays out of the
+  first-load budget).
+- Error boundaries at app level and at each module level, so one broken screen
+  never blanks the whole app.
+- Background work (sync, SMS sending) retries with backoff up to a limit, then
+  shows a visible state and logs it.
+
+## 14. Workflow guardrails
+
+- Components never read process.env. Configuration comes only from lib/env.ts,
+  which fails early with a message saying exactly what to fix.
+- Line endings are LF everywhere (.gitattributes and .editorconfig), so Windows
+  and CI agree.
+- Every pull request uses the checklist template.
+- Lint rules enforce the architecture: components do not import Convex
+  directly, promises are never left unhandled, and console is not used.
+  (Added in Step 1.1f.)
+- A pre-commit hook formats and lints staged files, and CI checks formatting.
+  (Added in Step 1.1f.)
+- Dependabot alerts and weekly action updates stay on. App dependency updates
+  go in their own commits.
+- main is protected: changes need the CI check to pass.
