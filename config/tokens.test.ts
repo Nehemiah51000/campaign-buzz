@@ -10,7 +10,7 @@ const css = readFileSync(join(process.cwd(), 'app', 'globals.css'), 'utf8');
 
 /** Reads the value of a CSS variable such as --color-ink from globals.css. */
 function cssVar(name: string): string | undefined {
-  return css.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim();
+    return css.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1]?.trim();
 }
 
 describe('design tokens', () => {
