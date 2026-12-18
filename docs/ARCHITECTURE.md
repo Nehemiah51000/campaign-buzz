@@ -12,6 +12,19 @@
    can be swapped by editing one file.
 5. Shared client state lives in small stores in stores.
 
+## Design tokens
+
+- app/globals.css (the @theme block) is the single source of truth for colour,
+  type, radius, shadow, touch size and motion. Values come from the Figma
+  Foundations and Motion boards.
+- Components use token utilities (bg-primary, text-heading, rounded-card). No
+  raw hex or pixel values.
+- config/tokens.ts mirrors only what JavaScript needs (map colours, animation
+  timings). A test fails if it drifts from globals.css.
+- Success and warning colours are for fills and icons, not small text on light
+  backgrounds (contrast is below 4.5:1). Gold is an accent only.
+- /dev/tokens shows every token while developing and is a 404 in production.
+
 ## Keeping database calls cheap
 
 Convex cost grows with usage, so:
