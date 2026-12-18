@@ -11,10 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - run: pnpm install --frozen-lockfile
+        env:
+          # Git hooks are for developers, not for CI.
+          SKIP_INSTALL_SIMPLE_GIT_HOOKS: '1'
+      - run: pnpm format:check
 
       # pnpm version comes from "packageManager" in package.json.
       # This must run before setup-node so the pnpm cache works.
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v6
         with:
