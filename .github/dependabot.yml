@@ -1,0 +1,8 @@
+# Opens a pull request when a GitHub Action we use has a new version.
+# Only actions for now; app dependencies we update by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
