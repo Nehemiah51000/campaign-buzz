@@ -47,3 +47,4 @@ Open http://localhost:3000.
 ## Documentation
 
 - docs/ARCHITECTURE.md: how the code is organised and why
+- docs/RULES.md: the rule book (code, performance, accessibility, interaction)
