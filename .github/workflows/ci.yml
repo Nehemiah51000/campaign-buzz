@@ -21,7 +21,7 @@ jobs:
       # This must run before setup-node so the pnpm cache works.
       - uses: pnpm/action-setup@v4
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
