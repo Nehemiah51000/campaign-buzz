@@ -13,13 +13,7 @@ export interface LogFields {
 
 function write(level: Level, event: string, fields: LogFields = {}): void {
   if (level === 'debug' && process.env.NODE_ENV === 'production') return;
-  const line = JSON.stringify({
-    level,
-    event,
-    time: new Date().toISOString(),
-    ...fields,
-  });
-
+  const line = JSON.stringify({ level, event, time: new Date().toISOString(), ...fields });
   if (level === 'error') console.error(line);
   else if (level === 'warn') console.warn(line);
   else console.log(line);

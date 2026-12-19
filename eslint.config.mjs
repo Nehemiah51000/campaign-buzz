@@ -76,6 +76,12 @@ const eslintConfig = defineConfig([
     rules: { 'no-restricted-syntax': 'off' },
   },
 
+  // The two loggers are the only code allowed to print to the console.
+  {
+    files: ['lib/log.ts', 'convex/lib/log.ts'],
+    rules: { 'no-console': 'off' },
+  },
+
   // Command-line scripts may print.
   {
     files: ['scripts/**'],
