@@ -39,6 +39,8 @@ Every rule here is checkable. When a rule is wrong, change it here first.
 - Database calls: index every query, paginate lists, keep running totals,
   subscribe only to what is on screen, batch writes.
 - Outside services sit behind adapters in lib/.
+- Outside services sit behind adapters: in lib/ for the app, and in
+  convex/lib/ for the backend (for example SMS).
 
 ## 4. Mobile first and responsive
 
