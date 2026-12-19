@@ -37,7 +37,9 @@ function codeFromConvexError(error: ConvexError<Value>): ErrorCode | undefined {
 }
 
 function looksLikeNetworkFailure(error: unknown): boolean {
-  if (typeof navigator !== 'undefined' && !navigator.onLine) return true;
+  // Some environments (Node 21+, tests) have `navigator` but no `onLine`,
+  // so only an explicit false means "offline".
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
   return error instanceof TypeError && /fetch|network/i.test(error.message);
 }
 
