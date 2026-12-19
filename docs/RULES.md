@@ -192,6 +192,4 @@ A feature is done when:
   (Added in Step 1.1f.)
 - A pre-commit hook formats and lints staged files, and CI checks formatting.
   (Added in Step 1.1f.)
-- Dependabot alerts and weekly action updates stay on. App dependency updates
-  go in their own commits.
-- main is protected: changes need the CI check to pass.
+
