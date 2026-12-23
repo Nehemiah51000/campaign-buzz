@@ -26,7 +26,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "dev:backend": "convex dev"
   },
   "dependencies": {
     "@convex-dev/auth": "^2.1.0",
@@ -37,10 +38,10 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
