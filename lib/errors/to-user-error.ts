@@ -24,6 +24,8 @@ const RETRYABLE: ReadonlySet<ErrorCode> = new Set<ErrorCode>([
   'network_timeout',
   'rate_limited',
   'sms_send_failed',
+  'sign_in_expired',
+  'sign_in_failed',
   'unexpected',
 ]);
 

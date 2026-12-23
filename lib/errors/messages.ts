@@ -70,6 +70,21 @@ export const ERROR_MESSAGES: Record<ErrorCode, ErrorMessage> = {
     action: 'Check your number and try again in a moment.',
     severity: 'error',
   },
+  sign_in_cancelled: {
+    title: 'Sign-in was cancelled.',
+    action: 'Tap Continue with Google when you are ready.',
+    severity: 'info',
+  },
+  sign_in_expired: {
+    title: 'That sign-in took too long.',
+    action: 'Please try again.',
+    severity: 'warning',
+  },
+  sign_in_failed: {
+    title: "We couldn't sign you in.",
+    action: 'Please try again. If it keeps happening, share the reference below.',
+    severity: 'error',
+  },
   unexpected: {
     title: 'Something went wrong on our side.',
     action: 'Your work is safe. Try again, and share the reference below if it keeps happening.',
