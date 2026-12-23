@@ -18,6 +18,9 @@ export const ERROR_CODES = [
   'sms_code_invalid',
   'sms_code_expired',
   'sms_send_failed',
+  'sign_in_cancelled',
+  'sign_in_expired',
+  'sign_in_failed',
   'unexpected',
 ] as const;
 
