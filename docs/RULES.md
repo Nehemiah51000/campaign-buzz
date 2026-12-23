@@ -28,6 +28,9 @@ Every rule here is checkable. When a rule is wrong, change it here first.
   Swahili later is a translation job and not a rewrite.
 - Comments: a short header on every file, TSDoc on public functions, explain
   the why and not the what.
+- Exception: inside convex/, file names use camelCase (smsAdapter.ts), because
+  Convex does not allow hyphens in module names. Tests for backend code live in
+  tests/convex/, never inside convex/.
 
 ## 3. Data, security and cost
 
