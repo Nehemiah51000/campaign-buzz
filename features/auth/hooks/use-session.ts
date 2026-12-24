@@ -18,7 +18,8 @@ export function useSignOut() {
   return signOut;
 }
 
-/** The signed-in user, null if none, undefined while loading. */
+/** The signed-in user, null if none, undefined while loading or signed out. */
 export function useCurrentUser() {
-  return useQuery(api.users.getCurrentUser);
+  const { isAuthenticated } = useConvexAuth();
+  return useQuery(api.users.getCurrentUser, isAuthenticated ? {} : 'skip');
 }

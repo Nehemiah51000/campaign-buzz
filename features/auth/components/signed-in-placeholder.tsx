@@ -1,23 +1,22 @@
 'use client';
 
 /**
- * Temporary signed-in screen. It proves sign-in works end to end and is
- * replaced by the real Home screen in a later step.
+ * Temporary signed-in screen. It proves sign-in and the pilot list work end to
+ * end, and is replaced by the real Home screen in a later step.
  */
-import { useCurrentUser, useSignOut } from '@/features/auth/hooks/use-session';
+import { useSignOut } from '@/features/auth/hooks/use-session';
 import { authStrings } from '@/features/auth/strings';
 
-export function SignedInPlaceholder() {
-  const user = useCurrentUser();
+export function SignedInPlaceholder({ name }: { name: string | null }) {
   const signOut = useSignOut();
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-[390px] flex-col justify-between p-6">
       <section className="space-y-2">
-        <h1 className="text-title font-semibold">{authStrings.signedInTitle}</h1>
-        <p className="text-body text-muted">
-          {user === undefined ? authStrings.loading : authStrings.signedInBody}
-        </p>
+        <h1 className="text-title font-semibold">
+          {name ? `${authStrings.signedInTitle}, ${name}` : authStrings.signedInTitle}
+        </h1>
+        <p className="text-body text-muted">{authStrings.signedInBody}</p>
       </section>
       <button
         type="button"

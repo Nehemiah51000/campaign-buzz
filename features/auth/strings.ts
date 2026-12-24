@@ -12,4 +12,8 @@ export const authStrings = {
   signedInTitle: "You're signed in",
   signedInBody: 'Your campaign home screen is the next thing we build.',
   signOut: 'Sign out',
+  waitingTitle: 'Campaign Buzz is invite-only for now',
+  waitingBody:
+    'Your account is created. The campaign team will tell you when your access is ready.',
+  signedInAs: 'Signed in as',
 } as const;
