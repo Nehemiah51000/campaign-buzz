@@ -9,6 +9,7 @@
  */
 
 import type * as auth from "../auth.js";
+import type * as lib_email from "../lib/email.js";
 import type * as lib_env from "../lib/env.js";
 import type * as lib_log from "../lib/log.js";
 import type * as lib_phone from "../lib/phone.js";
@@ -26,6 +27,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   auth: typeof auth;
+  "lib/email": typeof lib_email;
   "lib/env": typeof lib_env;
   "lib/log": typeof lib_log;
   "lib/phone": typeof lib_phone;
