@@ -1,11 +1,15 @@
 /**
  * User records. Convex Auth calls createUser the first time it sees an account.
- * Closed-pilot checks and profile fields (name, phone) are added in Step 1.2d.
+ * Being on the pilot list is checked separately (see lib/access.ts), so a new
+ * person can sign in and see the waiting screen, and gets in as soon as they
+ * are added to the list.
  */
 import { vGoogleProfile } from '@convex-dev/auth/methods/google/server';
 import { getAuthUserId } from '@convex-dev/auth/server';
 import { v } from 'convex/values';
 import { internalMutation, query } from './_generated/server';
+import { isOnPilotList } from './lib/access';
+import { normaliseEmail } from './lib/email';
 
 /** Creates the row for a new Google account and returns its id. */
 export const createUser = internalMutation({
@@ -16,12 +20,21 @@ export const createUser = internalMutation({
     }),
   },
   returns: v.id('users'),
-  handler: async (ctx) => {
-    return await ctx.db.insert('users', {});
+  handler: async (ctx, args) => {
+    const { email, emailVerified, name } = args.method.profile;
+    // Only trust an email Google has verified.
+    const verifiedEmail = emailVerified && email ? normaliseEmail(email) : null;
+    return await ctx.db.insert('users', {
+      email: verifiedEmail ?? undefined,
+      name,
+    });
   },
 });
 
-/** The signed-in user, or null. One cheap read; the app subscribes to it once. */
+/**
+ * The signed-in user, or null. "access" says whether they are on the pilot
+ * list: "active" can use the app, "waiting" sees the invite-only screen.
+ */
 export const getCurrentUser = query({
   args: {},
   handler: async (ctx) => {
@@ -29,6 +42,13 @@ export const getCurrentUser = query({
     if (userId === null) return null;
     const user = await ctx.db.get('users', userId);
     if (user === null) return null;
-    return { id: user._id };
+
+    const onList = await isOnPilotList(ctx, user.email);
+    return {
+      id: user._id,
+      name: user.name ?? null,
+      email: user.email ?? null,
+      access: onList ? ('active' as const) : ('waiting' as const),
+    };
   },
 });
