@@ -107,6 +107,7 @@ Rules:
 - Motion follows the Figma Motion board, stays short, and honours
   reduced motion.
 - Sheets and dialogs move focus in and return it on close.
+- Buzzy follows docs/BUZZY.md: one per screen, decorative only, instant pose swaps.
 
 ## 9. Testing
 
@@ -197,9 +198,6 @@ A feature is done when:
   (Added in Step 1.1f.)
 - A pre-commit hook formats and lints staged files, and CI checks formatting.
   (Added in Step 1.1f.)
-
-
-
-
+  
 ## add pilot users
 pnpm exec convex run pilotAccess:add '{"email":"your-address@gmail.com","note":"Nesh"}
