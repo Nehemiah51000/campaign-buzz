@@ -6,13 +6,15 @@
  */
 import { useSignOut } from '@/features/auth/hooks/use-session';
 import { authStrings } from '@/features/auth/strings';
+import { Buzzy } from '@/components/ui/buzzy';
 
 export function SignedInPlaceholder({ name }: { name: string | null }) {
   const signOut = useSignOut();
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[390px] flex-col justify-between p-6">
+    <main className="mx-auto flex min-h-dvh max-w-97.5 flex-col justify-between p-6">
       <section className="space-y-2">
+        <Buzzy pose="smile" size={144} />
         <h1 className="text-title font-semibold">
           {name ? `${authStrings.signedInTitle}, ${name}` : authStrings.signedInTitle}
         </h1>

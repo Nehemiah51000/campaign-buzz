@@ -7,13 +7,18 @@
 import { SignedInPlaceholder } from '@/features/auth/components/signed-in-placeholder';
 import { WaitingScreen } from '@/features/auth/components/waiting-screen';
 import { WelcomeScreen } from '@/features/auth/components/welcome-screen';
+import { Buzzy } from '@/components/ui/buzzy';
 import { useAuthStatus, useCurrentUser } from '@/features/auth/hooks/use-session';
 import { authStrings } from '@/features/auth/strings';
 
 function LoadingScreen() {
   return (
-    <main role="status" className="p-6 text-body text-muted">
-      {authStrings.signingIn}
+    <main
+      role="status"
+      className="flex min-h-dvh flex-col items-center justify-center gap-3 p-6 text-body text-muted"
+    >
+      <Buzzy pose="carry-honey" size={120} priority />
+      <p>{authStrings.signingIn}</p>
     </main>
   );
 }
