@@ -198,3 +198,8 @@ A feature is done when:
 - A pre-commit hook formats and lints staged files, and CI checks formatting.
   (Added in Step 1.1f.)
 
+
+
+
+## add pilot users
+pnpm exec convex run pilotAccess:add '{"email":"your-address@gmail.com","note":"Nesh"}
