@@ -28,7 +28,7 @@ export function BottomTabBar() {
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="mx-auto flex max-w-[390px] gap-1 p-1">
+      <ul className="mx-auto flex max-w-97.5 gap-1 p-1">
         {TABS.map(({ href, label, Icon }) => {
           const active = pathname.startsWith(href);
           return (
